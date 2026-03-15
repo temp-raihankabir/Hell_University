@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hell University (2026)</title>
+<style>
+/* ---------- Body & Modern Background ---------- */
+body {
+    margin:0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(180deg, #0a0a0a 0%, #1e1e1e 100%);
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+    position: relative;
+}
+
+/* Subtle particle effect */
+body::before {
+    content:"";
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background: url('https://i.ibb.co/ZYW3VTp/smoke.png') repeat;
+    opacity:0.05;
+    z-index:-1;
+}
+
+/* ---------- Header ---------- */
+header {
+    font-size:2.8em;
+    font-weight:bold;
+    margin:0;
+    padding:30px 0;
+    background: linear-gradient(90deg, #ff0000, #ff5555, #ff0000);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientMove 5s linear infinite;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+}
+@keyframes gradientMove {
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+}
+
+/* ---------- Container ---------- */
+.container {
+    max-width:1000px;
+    margin:20px auto;
+    padding: 0 15px;
+}
+
+/* ---------- Player Wrapper & Overlay ---------- */
+.player-wrapper {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 */
+    height: 0;
+    margin-bottom:20px;
+    border-radius:12px;
+    overflow:hidden;
+    transition: all 0.3s ease-in-out;
+}
+.player-wrapper iframe {
+    position: absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    border:none;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.7);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius:12px;
+}
+.player-wrapper iframe:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 35px rgba(255,0,0,0.5);
+}
+
+/* Now Playing overlay */
+.now-playing {
+    position: absolute;
+    top:15px;
+    left:50%;
+    transform: translateX(-50%);
+    background: rgba(255,0,0,0.75);
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-weight:bold;
+    font-size:1.2em;
+    text-shadow: 1px 1px 4px #000;
+    z-index:2;
+    transition: all 0.3s ease;
+}
+
+/* ---------- Episodes Buttons ---------- */
+.episodes {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+    margin-bottom:40px;
+}
+.episode-btn {
+    background: #222;
+    color:white;
+    padding:15px 30px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:1em;
+    font-weight:bold;
+    text-transform: uppercase;
+    letter-spacing:0.5px;
+    box-shadow: 6px 6px 15px rgba(0,0,0,0.5), -6px -6px 15px rgba(255,255,255,0.05);
+    transition:0.3s all ease;
+}
+.episode-btn:hover {
+    background: linear-gradient(135deg, #ff0000, #ff5555);
+    box-shadow: 0 8px 25px rgba(255,0,0,0.6);
+    transform: translateY(-3px);
+}
+.episode-btn.active {
+    background: linear-gradient(135deg, #ff0000, #ff5555);
+    box-shadow: 0 8px 25px rgba(255,0,0,0.6);
+}
+
+/* Disabled buttons */
+.episode-btn.disabled {
+    background: #555 !important;
+    color: #aaa !important;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    margin:50px 0 20px;
+    font-size:0.85em;
+    color:#888;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+/* ---------- Fade-in Animation ---------- */
+.fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+}
+@keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:768px) {
+    .episode-btn {
+        padding:12px 20px;
+        font-size:0.9em;
+    }
+    header {font-size:2.2em;}
+    .now-playing {font-size:1em; padding:8px 18px;}
+}
+</style>
+</head>
+<body>
+
+<header>Hell University (2026)</header>
+
+<div class="container">
+    <!-- Player + Overlay -->
+    <div class="player-wrapper fade-in">
+        <div class="now-playing" id="nowPlaying">Now Playing: Episode 1</div>
+        <iframe id="player" 
+                src="https://drive.google.com/file/d/10-aF9e5RyQ0wlS3WXheNcuBcdD1aX-Hf/preview" 
+                allow="autoplay; encrypted-media" allowfullscreen>
+        </iframe>
+    </div>
+    
+    <!-- Episodes Buttons -->
+    <div class="episodes">
+        <button class="episode-btn active" onclick="playEpisode('10-aF9e5RyQ0wlS3WXheNcuBcdD1aX-Hf', this)">Episode 1</button>
+        <button class="episode-btn" onclick="playEpisode('1jkIi3vCjeqWNXI2SDalYRd6aaLbTAFKF', this)">Episode 2</button>
+        <button class="episode-btn" onclick="playEpisode('1epaMgsmXjalFO1akS7l-oH3nZWdsm4mx', this)">Episode 3</button>
+        <button class="episode-btn" onclick="playEpisode('10pcg8j5rUwII3dcPMJT7xQwx-Dwt6zIf', this)">Episode 4</button>
+        <button class="episode-btn" onclick="playEpisode('1i0TR7fx-oxvQWIpaAYloP96jwjiEJW9K', this)">Episode 5</button>
+        <button class="episode-btn" onclick="playEpisode('1dvs4C-VHz6H9FWM4s2Acr3r_hc-duuN6', this)">Episode 6</button>
+        <!-- Coming Soon Episodes -->
+        <button class="episode-btn disabled">Episode 7 (Coming Soon)</button>
+        <button class="episode-btn disabled">Episode 8 (Coming Soon)</button>
+        <button class="episode-btn disabled">Episode 9 (Coming Soon)</button>
+    </div>
+</div>
+
+<footer>© by Raihan Kabir</footer>
+
+<script>
+function playEpisode(id, button){
+    if(button.classList.contains('disabled')){
+        alert("This episode is coming soon!");
+        return;
+    }
+
+    const player = document.getElementById('player');
+    player.src = `https://drive.google.com/file/d/${id}/preview`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    
+    // Active highlight
+    document.querySelectorAll('.episode-btn').forEach(btn => btn.classList.remove('active'));
+    if(button) button.classList.add('active');
+
+    // Update Now Playing overlay
+    const nowPlaying = document.getElementById('nowPlaying');
+    nowPlaying.textContent = "Now Playing: " + button.textContent;
+
+    // Fade-in animation
+    const wrapper = player.parentElement;
+    wrapper.classList.remove('fade-in');
+    void wrapper.offsetWidth;
+    wrapper.classList.add('fade-in');
+}
+</script>
+
+</body>
+</html>
